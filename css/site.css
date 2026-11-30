@@ -297,13 +297,6 @@
     filter: drop-shadow(0 10px 26px rgba(14, 39, 60, .12));
   }
 
-  /* ---------- section rules ---------- */
-  .rule {
-    width: var(--shell);
-    margin-inline: auto;
-    border: 0;
-    border-top: 1px solid var(--line);
-  }
 
   /* ---------- generic block ---------- */
   .block { padding-block: clamp(44px, 6vw, 80px); }
