@@ -31,12 +31,8 @@ HTML, CSS y JS puros, sin frameworks ni dependencias externas.
 ```
 index.html        página única de destino (scroll a secciones por id)
 404.html          página de no-existe (Pages la sirve con estado 404 en cuanto existe el archivo)
-site-icon.ico     favicon principal: ICO con entradas PNG 16/32/48
-favicon.ico       copia del anterior en la ruta que los navegadores piden por defecto
-icon-16.png       favicon alternativo
-icon-32.png       favicon alternativo
-icon-48.png       favicon alternativo, idéntico al facilitado
-touch-icon.png    icono de inicio para iOS (180, fondo opaco)
+icons/v2/         set de favicon renderizado nativamente por tamaño
+favicon.ico       copia del de icons/v2, para la petición automática por defecto
 css/site.css      tokens, componentes y layout (sin CSS en línea)
 js/main.js        navegación, menú móvil, i18n, glow del hero, observadores
 assets/           ilustraciones del evento, retratos de ponentes y marca (horn.png)
@@ -45,6 +41,17 @@ _headers          cabeceras HTTP para Cloudflare Pages
 robots.txt        reglas de rastreo
 sitemap.xml       mapa del sitio
 ```
+
+## Favicon
+
+El punto de partida fue el icono de 48×48 con badge `#d9d9d9` que facilitaste. Ese archivo, usado directo, tiene dos límites estructurales:
+
+- a 16 px los trazos del cuerno miden menos de un píxel y se convierten en una masa gris;
+- a 180 px (iOS) hay que escalar 4× un maestro de 48, y sale borroso.
+
+Por eso el set actual **reconstruye** ese diseño en vez de redimensionarlo: el badge `#d9d9d9` se dibuja a sangre, el cuerno viene de `assets/horn.png` (512 px, vectorial en origen), se coloca al 64 % del lienzo —la proporción de tu icono— y se renderiza **nativo en cada tamaño** (16, 32, 48, 180). Para que el trazo fino sobreviva la reducción, cada tamaño se compone con dos copias desplazadas medio píxel en diagonal, que engrosa la línea sin apelmazar el detalle interno.
+
+`icons/v2/` es una carpeta versionada a propósito. Los navegadores guardan los favicons en su propia base de datos indexada por página: si cambias el contenido de una URL que ya sirvió otro icono, el navegador puede seguir pintando el viejo. **Cambiar el nombre del archivo es el arreglo; cambiar solo los bytes no.** `favicon.ico` en la raíz se mantiene como copia idéntica porque es la ruta que el navegador pide cuando no encuentra nada declarado.
 
 ## Despliegue (Cloudflare Pages)
 
