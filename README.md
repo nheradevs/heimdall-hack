@@ -31,8 +31,8 @@ HTML, CSS y JS puros, sin frameworks ni dependencias externas.
 ```
 index.html        página única de destino (scroll a secciones por id)
 404.html          página de no-existe (Pages la sirve con estado 404 en cuanto existe el archivo)
-icons/v2/         set de favicon renderizado nativamente por tamaño
-favicon.ico       copia del de icons/v2, para la petición automática por defecto
+icons/v3/         favicon: tu icono de 32x32, con su version de 16 y la de 180 para iOS
+favicon.ico       copia del ICO de icons/v3, para la petición automática por defecto
 css/site.css      tokens, componentes y layout (sin CSS en línea)
 js/main.js        navegación, menú móvil, i18n, glow del hero, observadores
 assets/           ilustraciones del evento, retratos de ponentes y marca (horn.png)
@@ -44,28 +44,21 @@ sitemap.xml       mapa del sitio
 
 ## Favicon
 
-El punto de partida fue el icono de 48×48 con badge `#d9d9d9` que facilitaste. Ese archivo, usado directo, tiene dos límites estructurales:
+El icono es el de 32×32 que facilitaste (`icons/v3/icon-32.png`, idéntico byte a byte a tu archivo). A partir de él se generan el resto de las piezas, sin redimensionar de más ni declarar tamaños falsos:
 
-- a 16 px los trazos del cuerno miden menos de un píxel y se convierten en una masa gris;
-- a 180 px (iOS) hay que escalar 4× un maestro de 48, y sale borroso.
+| Archivo | Origen |
+| --- | --- |
+| `icon-32.png` | tu archivo, sin tocar |
+| `icon-16.png` | reducción de tu archivo |
+| `site-icon.ico` | contenedor ICO con las dos entradas anteriores (16 y 32) |
+| `touch-icon.png` | tu archivo llevado a 180, para el ícono de inicio de iOS |
+| `favicon.ico` (raíz) | copia idéntica del ICO, para la petición automática por defecto |
 
-Por eso el set actual **reconstruye** ese diseño en vez de redimensionarlo: el badge `#d9d9d9` se dibuja a sangre, el cuerno viene de `assets/horn.png` (512 px, vectorial en origen), se coloca al 64 % del lienzo —la proporción de tu icono— y se renderiza **nativo en cada tamaño** (16, 32, 48, 180). Para que el trazo fino sobreviva la reducción, cada tamaño se compone con dos copias desplazadas medio píxel en diagonal, que engrosa la línea sin apelmazar el detalle interno.
+Se eliminó la declaración de 48×48: el maestro es de 32, así que ese tamaño no existía.
 
-`icons/v2/` es una carpeta versionada a propósito. Los navegadores guardan los favicons en su propia base de datos indexada por página: si cambias el contenido de una URL que ya sirvió otro icono, el navegador puede seguir pintando el viejo. **Cambiar el nombre del archivo es el arreglo; cambiar solo los bytes no.** `favicon.ico` en la raíz se mantiene como copia idéntica porque es la ruta que el navegador pide cuando no encuentra nada declarado.
+**Lo que este diseño no puede resolver**: tu icono tiene ~8 % de píxeles de tinta sobre 32×32, así que a 16 px (la pestaña normal) el cuerno pierde definición. Se probó un realce de contraste para ese tamaño y no mejoró: `contrast()` aclara tanto como oscurece. La única salida limpia es el vector: si descargás el icono en SVG desde Flaticon, se puede servir como `image/svg+xml` y queda nítido en cualquier tamaño, con este set raster como respaldo para navegadores viejos.
 
-## Despliegue (Cloudflare Pages)
-
-1. Conectar el repositorio en Pages
-2. Build settings: Framework preset **None**, Build command: *(vacío)*, Output directory: **/**
-3. Dominio personalizado: reemplazar `https://heimdall-hack.pages.dev` en `index.html` (`og:url`, `og:image`, `twitter:image`) y en `robots.txt`/`sitemap.xml`
-
-## Favicon
-
-El set se genera desde el icono de 48×48 con badge `#d9d9d9` que facilitaste, no desde `assets/horn.png`, que sigue usándose como marca en cabecera y pie.
-
-Los archivos se renombraron a propósito. `favicon.ico`, `favicon-32.png`, `favicon-48.png` y `apple-touch-icon.png` ya se habían servido antes con el diseño antiguo, y los navegadores guardan los favicons en su propia base de datos: una URL conocida puede volver a pintar la imagen vieja aunque el servidor responda la nueva. Añadir `?v=2` al `<link>` no lo evita, porque el navegador también prueba la ruta por defecto `/favicon.ico`. Un nombre que nunca existió fuerza la imagen nueva.
-
-Si alguna vez se vuelve a cambiar un icono, **cambiale también el nombre**, no solo el contenido. `favicon.ico` se conserva como copia idéntica de `site-icon.ico` para que la petición automática por defecto también reciba el icono correcto.
+La carpeta está versionada (`v3`). Cambiar solo los bytes de una URL de favicon que ya sirvió otra imagen no siempre se ve: los navegadores guardan los favicons en su propia base de datos, indexada por página.
 
 ## Créditos
 
