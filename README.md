@@ -31,8 +31,7 @@ HTML, CSS y JS puros, sin frameworks ni dependencias externas.
 ```
 index.html        página única de destino (scroll a secciones por id)
 404.html          página de no-existe (Pages la sirve con estado 404 en cuanto existe el archivo)
-icons/v3/         favicon: tu icono de 32x32, con su version de 16 y la de 180 para iOS
-favicon.ico       copia del ICO de icons/v3, para la petición automática por defecto
+favicon-1.png     favicon, el archivo tal cual se facilitó
 css/site.css      tokens, componentes y layout (sin CSS en línea)
 js/main.js        navegación, menú móvil, i18n, glow del hero, observadores
 assets/           ilustraciones del evento, retratos de ponentes y marca (horn.png)
@@ -44,21 +43,13 @@ sitemap.xml       mapa del sitio
 
 ## Favicon
 
-El icono es el de 32×32 que facilitaste (`icons/v3/icon-32.png`, idéntico byte a byte a tu archivo). A partir de él se generan el resto de las piezas, sin redimensionar de más ni declarar tamaños falsos:
+Un solo enlace, apuntando al archivo facilitado sin modificar:
 
-| Archivo | Origen |
-| --- | --- |
-| `icon-32.png` | tu archivo, sin tocar |
-| `icon-16.png` | reducción de tu archivo |
-| `site-icon.ico` | contenedor ICO con las dos entradas anteriores (16 y 32) |
-| `touch-icon.png` | tu archivo llevado a 180, para el ícono de inicio de iOS |
-| `favicon.ico` (raíz) | copia idéntica del ICO, para la petición automática por defecto |
+```html
+<link rel="icon" type="image/png" href="favicon-1.png">
+```
 
-Se eliminó la declaración de 48×48: el maestro es de 32, así que ese tamaño no existía.
-
-**Lo que este diseño no puede resolver**: tu icono tiene ~8 % de píxeles de tinta sobre 32×32, así que a 16 px (la pestaña normal) el cuerno pierde definición. Se probó un realce de contraste para ese tamaño y no mejoró: `contrast()` aclara tanto como oscurece. La única salida limpia es el vector: si descargás el icono en SVG desde Flaticon, se puede servir como `image/svg+xml` y queda nítido en cualquier tamaño, con este set raster como respaldo para navegadores viejos.
-
-La carpeta está versionada (`v3`). Cambiar solo los bytes de una URL de favicon que ya sirvió otra imagen no siempre se ve: los navegadores guardan los favicons en su propia base de datos, indexada por página.
+No hay `.ico`, ni variantes de 16 o 180, ni reducciones generadas. Las hubo antes y ese fue el problema: el navegador pinta el favicon de la pestaña a 16 px, así que cuando existen varias declaraciones termina eligiendo la variante de 16 — una versión reducida que yo había construido — y el archivo original nunca llegaba a verse.
 
 ## Créditos
 
