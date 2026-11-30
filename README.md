@@ -30,7 +30,7 @@ HTML, CSS y JS puros, sin frameworks ni dependencias externas.
 
 ```
 index.html        página única de destino (scroll a secciones por id)
-404.html          página de no-existe (requiere desactivar el fallback SPA en Pages)
+404.html          página de no-existe (Pages la sirve con estado 404 en cuanto existe el archivo)
 favicon.ico       set de favicon 16/32/48 (PNG dentro de ICO)
 favicon-32.png    favicon alternativo
 favicon-48.png    favicon alternativo
