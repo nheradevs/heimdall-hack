@@ -727,7 +727,7 @@
   }
   @media (max-width: 900px) {
     .site-header .shell {
-      grid-template-columns: auto 1fr auto .25fr auto;
+      grid-template-columns: auto 1fr auto .1fr auto;
       gap: 10px;
     }
     .brandmark { grid-column: 1; }

@@ -73,7 +73,7 @@
     es: {
       page_title: "Heimdall Hack 2025 | Ciberseguridad pr\u00e1ctica en l\u00ednea",
       meta_desc: "Heimdall Hack: tres d\u00edas de ciberseguridad pr\u00e1ctica en l\u00ednea. Talleres donde escribes c\u00f3digo, charlas de 30 minutos y un CTF de 24 horas. Entrada gratuita, desde cualquier lugar del mundo.",
-      credits_icons: "Iconos de",
+      credits_icons: "Íconos de",
       credits_via: "mediante",
       tag_demo: "Demo",
       burger_open: "Abrir menú",
