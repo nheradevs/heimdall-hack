@@ -31,7 +31,7 @@ HTML, CSS y JS puros, sin frameworks ni dependencias externas.
 ```
 index.html        página única de destino (scroll a secciones por id)
 404.html          página de no-existe (Pages la sirve con estado 404 en cuanto existe el archivo)
-favicon.ico       set de favicon 16/32/48 (PNG dentro de ICO)
+favicon.ico       set de favicon 16/32/48 (PNG dentro de ICO), generado desde el icono facilitado
 favicon-32.png    favicon alternativo
 favicon-48.png    favicon alternativo
 apple-touch-icon.png  icono de inicio para iOS (180, fondo opaco)
@@ -49,6 +49,10 @@ sitemap.xml       mapa del sitio
 1. Conectar el repositorio en Pages
 2. Build settings: Framework preset **None**, Build command: *(vacío)*, Output directory: **/**
 3. Dominio personalizado: reemplazar `https://heimdall-hack.pages.dev` en `index.html` (`og:url`, `og:image`, `twitter:image`) y en `robots.txt`/`sitemap.xml`
+
+## Favicon
+
+El set (`favicon.ico` con entradas PNG 16/32/48, `favicon-32.png`, `favicon-48.png` y `apple-touch-icon.png` de 180) se genera desde el icono de 48×48 con badge `#d9d9d9` facilitado para el proyecto, no desde `assets/horn.png`. `horn.png` sigue usándose como marca en cabecera y pie.
 
 ## Créditos
 
