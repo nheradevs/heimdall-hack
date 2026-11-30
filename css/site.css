@@ -657,6 +657,18 @@
   .social a { display: inline-flex; align-items: center; gap: 9px; }
   .social svg { flex: none; opacity: .72; }
 
+  .foot-icons {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .foot-icons a {
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .foot-icons a:hover { color: var(--ink); }
+
   .foot-base {
     margin-top: clamp(32px, 4vw, 52px);
     padding-block: 16px 18px;
@@ -681,6 +693,20 @@
   .foot-base a:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
   /* ---------- demo band (closes the page, full width) ---------- */
+  .demo-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border: 1px solid var(--line-faint);
+    border-radius: var(--pill-r);
+    background: rgba(254, 200, 154, .55);
+    color: var(--ink);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
   .demo-band {
     background: var(--ink);
     color: var(--cream);

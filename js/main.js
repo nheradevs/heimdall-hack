@@ -8,6 +8,9 @@
     en: {
       page_title: "Heimdall Hack 2025 | Hands-on cybersecurity, online and free",
       meta_desc: "Heimdall Hack: three days of hands-on cybersecurity \u2014 workshops where you write code, 30-minute talks and a 24-hour CTF. Online, free, from anywhere on Earth.",
+      credits_icons: "Icons by",
+      credits_via: "via",
+      tag_demo: "Demo",
       burger_open: "Open menu",
       burger_close: "Close menu",
       nav_speakers: "Speakers",
@@ -70,6 +73,9 @@
     es: {
       page_title: "Heimdall Hack 2025 | Ciberseguridad pr\u00e1ctica en l\u00ednea",
       meta_desc: "Heimdall Hack: tres d\u00edas de ciberseguridad pr\u00e1ctica en l\u00ednea. Talleres donde escribes c\u00f3digo, charlas de 30 minutos y un CTF de 24 horas. Entrada gratuita, desde cualquier lugar del mundo.",
+      credits_icons: "Iconos de",
+      credits_via: "mediante",
+      tag_demo: "Demo",
       burger_open: "Abrir menú",
       burger_close: "Cerrar menú",
       nav_speakers: "Ponentes",
