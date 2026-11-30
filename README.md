@@ -31,10 +31,12 @@ HTML, CSS y JS puros, sin frameworks ni dependencias externas.
 ```
 index.html        página única de destino (scroll a secciones por id)
 404.html          página de no-existe (Pages la sirve con estado 404 en cuanto existe el archivo)
-favicon.ico       set de favicon 16/32/48 (PNG dentro de ICO), generado desde el icono facilitado
-favicon-32.png    favicon alternativo
-favicon-48.png    favicon alternativo
-apple-touch-icon.png  icono de inicio para iOS (180, fondo opaco)
+site-icon.ico     favicon principal: ICO con entradas PNG 16/32/48
+favicon.ico       copia del anterior en la ruta que los navegadores piden por defecto
+icon-16.png       favicon alternativo
+icon-32.png       favicon alternativo
+icon-48.png       favicon alternativo, idéntico al facilitado
+touch-icon.png    icono de inicio para iOS (180, fondo opaco)
 css/site.css      tokens, componentes y layout (sin CSS en línea)
 js/main.js        navegación, menú móvil, i18n, glow del hero, observadores
 assets/           ilustraciones del evento, retratos de ponentes y marca (horn.png)
@@ -52,7 +54,11 @@ sitemap.xml       mapa del sitio
 
 ## Favicon
 
-El set (`favicon.ico` con entradas PNG 16/32/48, `favicon-32.png`, `favicon-48.png` y `apple-touch-icon.png` de 180) se genera desde el icono de 48×48 con badge `#d9d9d9` facilitado para el proyecto, no desde `assets/horn.png`. `horn.png` sigue usándose como marca en cabecera y pie.
+El set se genera desde el icono de 48×48 con badge `#d9d9d9` que facilitaste, no desde `assets/horn.png`, que sigue usándose como marca en cabecera y pie.
+
+Los archivos se renombraron a propósito. `favicon.ico`, `favicon-32.png`, `favicon-48.png` y `apple-touch-icon.png` ya se habían servido antes con el diseño antiguo, y los navegadores guardan los favicons en su propia base de datos: una URL conocida puede volver a pintar la imagen vieja aunque el servidor responda la nueva. Añadir `?v=2` al `<link>` no lo evita, porque el navegador también prueba la ruta por defecto `/favicon.ico`. Un nombre que nunca existió fuerza la imagen nueva.
+
+Si alguna vez se vuelve a cambiar un icono, **cambiale también el nombre**, no solo el contenido. `favicon.ico` se conserva como copia idéntica de `site-icon.ico` para que la petición automática por defecto también reciba el icono correcto.
 
 ## Créditos
 
