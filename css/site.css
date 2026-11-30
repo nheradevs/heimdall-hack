@@ -808,3 +808,28 @@
     .pill, .glow, .faq summary::after, .chip, .field input, .field textarea { transition: none; }
     .pill:hover { transform: none; box-shadow: none; }
   }
+
+  /* ---------- 404 ---------- */
+  .nf {
+    min-height: 100vh;
+    display: grid;
+    place-content: center;
+    justify-items: start;
+    gap: 6px;
+    width: var(--shell);
+    margin-inline: auto;
+    text-align: left;
+  }
+  .nf h1 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; }
+  .nf p { max-width: 52ch; color: var(--ink-soft); }
+  .nf-mark { width: 64px; height: 64px; object-fit: contain; margin-bottom: 10px; }
+  .nf-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .nf-demo {
+    margin-top: 26px;
+    font-family: var(--font-title);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }

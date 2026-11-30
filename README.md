@@ -30,6 +30,7 @@ HTML, CSS y JS puros, sin frameworks ni dependencias externas.
 
 ```
 index.html        página única de destino (scroll a secciones por id)
+404.html          página de no-existe (requiere desactivar el fallback SPA en Pages)
 css/site.css      tokens, componentes y layout (sin CSS en línea)
 js/main.js        navegación, menú móvil, i18n, glow del hero, observadores
 assets/           ilustraciones del evento, retratos de ponentes y marca (horn.png)
