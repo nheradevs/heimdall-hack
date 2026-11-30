@@ -48,8 +48,17 @@ sitemap.xml       mapa del sitio
 ## Créditos
 
 - Sitio por Karen Gil: https://nheradev.com
-- Ilustraciones de `assets/` (`hack1`–`hack5`, `speaker1`–`speaker8`, `horn`): iconos de [Flaticon](https://www.flaticon.com/). La licencia gratuita de Flaticon **exige atribución**, así que antes de dar por cerrado este repo hay que completar dos cosas:
-  1. el autor de cada icono (Flaticon lo muestra en la página de descarga, con el formato «Icon made by … from www.flaticon.com» o «Image by Freepik»), y
-  2. el enlace de licencia que corresponde.
-  Con cuenta Premium la atribución deja de ser obligatoria; si ese es tu caso, se sustituye este bloque por la nota de licencia Premium y se elimina el requisito.
+- Ilustraciones de `assets/`, iconos de [Flaticon](https://www.flaticon.com/) bajo su licencia estándar (se requiere atribución al autor):
+
+  | Archivo | Autor |
+  | --- | --- |
+  | `hack1.png`, `hack4.png` | [vectorsmarket15](https://www.flaticon.com/authors/vectorsmarket15) |
+  | `hack2.png`, `hack3.png` | [inipagistudio](https://www.flaticon.com/authors/inipagistudio) |
+  | `hack5.png` | [geekclick](https://www.flaticon.com/authors/geekclick) |
+  | `speaker1.png`–`speaker8.png` | [stickers](https://www.flaticon.com/authors/stickers) |
+  | `horn.png` | [vectorsmarket15](https://www.flaticon.com/authors/vectorsmarket15) |
+
+  El crédito también aparece visible en el pie de página del sitio, que es donde la licencia lo exige.
+  Términos: <https://www.flaticon.com/legal#license>
+
 - Tipografías bajo SIL Open Font License: [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) (Florian Karsten) y [Source Sans 3](https://fonts.google.com/specimen/Source+Sans+3) (Paul D. Hunt). Los archivos en `fonts/` son subsets latin variables
