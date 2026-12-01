@@ -34,9 +34,12 @@
     demo: demo ? demo.textContent : ''
   };
 
+  var STORE = 'hh-lang';
+
   function apply(lang) {
     var d = lang === 'es' ? ES : EN;
     root.lang = lang;
+    try { localStorage.setItem(STORE, lang); } catch (e) { /* private mode */ }
     document.title = d.title;
     if (meta) meta.setAttribute('content', d.desc);
     h1.textContent = d.h1;
@@ -52,5 +55,10 @@
     apply(root.lang === 'es' ? 'en' : 'es');
   });
 
-  apply(root.lang === 'es' ? 'es' : 'en');
+  var stored = null;
+  try { stored = localStorage.getItem(STORE); } catch (e) { /* private mode */ }
+  var initial = stored === 'es' || stored === 'en'
+    ? stored
+    : (root.lang === 'es' ? 'es' : 'en');
+  apply(initial);
 })();

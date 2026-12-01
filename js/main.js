@@ -141,7 +141,22 @@
   var toggle = document.getElementById("lang-toggle");
   var header = document.querySelector(".site-header");
   var burger = document.getElementById("burger");
-  var current = root.lang === "es" ? "es" : "en";
+  var STORE = "hh-lang";
+
+  function storedLang() {
+    try {
+      var v = localStorage.getItem(STORE);
+      return v === "es" || v === "en" ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveLang(lang) {
+    try { localStorage.setItem(STORE, lang); } catch (e) { /* private mode */ }
+  }
+
+  var current = storedLang() || (root.lang === "es" ? "es" : "en");
 
   function menuOpen() {
     return !!header && header.classList.contains("is-open");
@@ -179,6 +194,7 @@
       toggle.textContent = lang === "en" ? "ES" : "EN";
     }
     current = lang;
+    saveLang(lang);
   }
 
   if (toggle) {
