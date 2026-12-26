@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" id="meta-desc" content="Heimdall Hack: three days of hands-on cybersecurity — workshops where you write code, 30-minute talks and a 24-hour CTF. Online, free, from anywhere on Earth.">
 <link rel="canonical" href="https://heimdall-hack.pages.dev/">
+<link rel="alternate" hreflang="en" href="https://heimdall-hack.pages.dev/">
+<link rel="alternate" hreflang="es" href="https://heimdall-hack.pages.dev/es/">
+<link rel="alternate" hreflang="x-default" href="https://heimdall-hack.pages.dev/">
 <meta name="theme-color" content="#e6e8e6">
 <link rel="icon" type="image/png" href="favicon-1.png">
 <meta property="og:type" content="website">
@@ -43,7 +46,7 @@
       </nav>
 
       <div class="header-actions">
-        <button class="pill pill--ghost lang-toggle" id="lang-toggle" type="button">ES</button>
+        <a class="pill pill--ghost lang-toggle" href="/es/" hreflang="es" aria-label="Ver en español">ES</a>
       </div>
 
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
@@ -238,19 +241,19 @@
       <h2 id="sponsors-title" data-i18n="h_sponsors">Sponsors</h2>
 
       <ul class="sponsor-grid">
-        <li class="card card--tile sponsor sponsor--1">
+        <li class="card card--tile sponsor">
           <span>Yggdrasil Cloud</span>
         </li>
-        <li class="card card--tile sponsor sponsor--2">
+        <li class="card card--tile sponsor">
           <span>Bifrost Sec</span>
         </li>
-        <li class="card card--tile sponsor sponsor--3">
+        <li class="card card--tile sponsor">
           <span>Midgard Labs</span>
         </li>
-        <li class="card card--tile sponsor sponsor--4">
+        <li class="card card--tile sponsor">
           <span>Asgard Systems</span>
         </li>
-        <li class="card card--tile sponsor sponsor--5">
+        <li class="card card--tile sponsor">
           <span>Niflheim Data</span>
         </li>
       </ul>
@@ -292,11 +295,6 @@
         <h2 id="contact-title" data-i18n="h_contact">Contact us</h2>
 
         <p class="demo-note" id="demo-note">
-          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-            <path d="M7 1.1 13 12.6H1z" fill="none" stroke="#0e273c" stroke-width="1.2" stroke-linejoin="round" />
-            <path d="M7 5.4v3.4" stroke="#0e273c" stroke-width="1.2" stroke-linecap="round" />
-            <circle cx="7" cy="10.7" r=".8" fill="#0e273c" />
-          </svg>
           <span data-i18n="demo">Demo site: this form does not send data.</span>
         </p>
 
@@ -333,7 +331,7 @@
       </div>
 
       <nav class="foot-col" aria-label="Legal">
-        <h2 class="foot-head"><span data-i18n="legal">Legal</span> <span class="demo-tag" data-i18n="tag_demo">Demo</span></h2>
+        <h2 class="foot-head"><span data-i18n="legal">Legal</span></h2>
         <ul>
           <li><a href="#demo" data-i18n="l_priv">Privacy Policy</a></li>
           <li><a href="#demo" data-i18n="l_cook">Cookie Policy</a></li>
@@ -343,7 +341,7 @@
       </nav>
 
       <div class="foot-col">
-        <h2 class="foot-head"><span data-i18n="follow">Follow us</span> <span class="demo-tag" data-i18n="tag_demo">Demo</span></h2>
+        <h2 class="foot-head"><span data-i18n="follow">Follow us</span></h2>
         <ul class="social">
           <li>
             <a href="#demo">
@@ -385,11 +383,6 @@
 
     <div class="demo-band" id="demo">
       <div class="demo-band-inner shell">
-        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-          <path d="M7 1.1 13 12.6H1z" fill="none" stroke="#e6e8e6" stroke-width="1.2" stroke-linejoin="round" />
-          <path d="M7 5.4v3.4" stroke="#e6e8e6" stroke-width="1.2" stroke-linecap="round" />
-          <circle cx="7" cy="10.7" r=".8" fill="#e6e8e6" />
-        </svg>
         <span data-i18n="demo2">Demo page built for a portfolio. No data is collected or sent.</span>
       </div>
     </div>

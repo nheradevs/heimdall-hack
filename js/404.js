@@ -10,7 +10,8 @@
     p: 'La dirección que seguiste no existe en este sitio. Heimdall Hack es una sola página: tres días de ciberseguridad práctica, en línea y gratis.',
     back: 'Volver al evento',
     contact: 'Contáctanos',
-    demo: 'Página de demostración para portafolio. Ningún dato es recogido ni enviado.'
+    demo: 'Página de demostración para portafolio. Ningún dato es recogido ni enviado.',
+    skip: 'Saltar al contenido'
   };
 
   var root = document.documentElement;
@@ -21,6 +22,7 @@
   var back = document.querySelector('.nf-actions .pill');
   var contact = document.querySelector('.nf-actions .pill--ghost');
   var demo = document.querySelector('.nf-demo');
+  var skip = document.querySelector('.skip-link');
 
   if (!toggle || !h1) return;
 
@@ -31,7 +33,8 @@
     p: p ? p.textContent : '',
     back: back ? back.textContent : '',
     contact: contact ? contact.textContent : '',
-    demo: demo ? demo.textContent : ''
+    demo: demo ? demo.textContent : '',
+    skip: skip ? skip.textContent : ''
   };
 
   var STORE = 'hh-lang';
@@ -47,6 +50,7 @@
     if (back) back.textContent = d.back;
     if (contact) contact.textContent = d.contact;
     if (demo) demo.textContent = d.demo;
+    if (skip) skip.textContent = d.skip;
     toggle.textContent = lang === 'es' ? 'EN' : 'ES';
     toggle.setAttribute('aria-label', lang === 'es' ? 'Switch to English' : 'Cambiar a español');
   }

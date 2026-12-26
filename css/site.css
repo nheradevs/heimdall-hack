@@ -454,26 +454,11 @@
   .sponsor {
     display: grid;
     place-items: center;
-    gap: 11px;
+    align-content: center;
     min-height: 92px;
     padding: 18px 12px;
     text-align: center;
   }
-  /* One small colored node per wordmark, from the same node palette the
-  the line-art language used throughout. */
-  .sponsor::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--dot, var(--sage-deep));
-    border: 1px solid rgba(14, 39, 60, .45);
-  }
-  .sponsor--1 { --dot: #a9cbb4; }
-  .sponsor--2 { --dot: #fec89a; }
-  .sponsor--3 { --dot: #eac4d5; }
-  .sponsor--4 { --dot: #d9b25c; }
-  .sponsor--5 { --dot: #63c795; }
   .sponsor span {
     font-family: var(--font-title);
     font-size: 15px;
@@ -540,24 +525,13 @@
   .contact-inner { max-width: 760px; }
 
   .demo-note {
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
     margin-top: clamp(22px, 3vw, 32px);
-    padding: 14px 18px;
-    border: 1px solid var(--ink);
-    border-radius: 10px;
-    background: var(--peach);
-    color: var(--ink);
-    font-family: var(--font-title);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .05em;
-    line-height: 1.45;
-    text-transform: uppercase;
+    color: #0e273c;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
     overflow-wrap: break-word;
   }
-  .demo-note svg { flex: none; margin-top: 1px; }
 
   .contact-form { margin-top: 18px; }
   .fields {
@@ -691,20 +665,6 @@
   .foot-base a:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
   /* ---------- demo band (closes the page, full width) ---------- */
-  .demo-tag {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 2px 8px;
-    border: 1px solid var(--line-faint);
-    border-radius: var(--pill-r);
-    background: rgba(254, 200, 154, .55);
-    color: var(--ink);
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    vertical-align: middle;
-  }
   .demo-band {
     background: var(--ink);
     color: var(--cream);
@@ -712,17 +672,14 @@
   }
   .demo-band-inner {
     display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    font-family: var(--font-title);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .07em;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
     line-height: 1.5;
-    text-transform: uppercase;
     overflow-wrap: break-word;
   }
-  .demo-band-inner svg { flex: none; margin-top: 2px; }
 
   /* ---------- responsive ---------- */
   @media (max-width: 1020px) {
