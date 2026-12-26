@@ -469,6 +469,11 @@
     background: var(--dot, var(--sage-deep));
     border: 1px solid rgba(14, 39, 60, .45);
   }
+  .sponsor--1 { --dot: #a9cbb4; }
+  .sponsor--2 { --dot: #fec89a; }
+  .sponsor--3 { --dot: #eac4d5; }
+  .sponsor--4 { --dot: #d9b25c; }
+  .sponsor--5 { --dot: #63c795; }
   .sponsor span {
     font-family: var(--font-title);
     font-size: 15px;
